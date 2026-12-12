@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ЛИНИЯ — салон красоты в Сочи</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ЛИНИЯ — салон красоты в Сочи</title><link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script></head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="logo" href="#top">ЛИНИЯ<small>Салон красоты</small></a>
@@ -41,7 +41,8 @@
 <footer id="contacts" class="wrap block"><div class="bar"><a class="logo" href="#top">ЛИНИЯ<small>Салон красоты</small></a><nav aria-label="Разделы в подвале"><a href="#rates">Услуги и цены</a><a href="#works">Работы</a><a href="#about">О салоне</a><a href="#how">Как записаться</a></nav><span>Сочи, Россия</span></div><p class="note">Демопроект для портфолио. «ЛИНИЯ» — вымышленный салон. Фотографии созданы с помощью ИИ. Реальная запись недоступна.</p></footer>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть" data-icon="close"></button><h2 id="heading">Запись в салон</h2><p class="notice">Демо: запись не отправляется</p>
 <form novalidate>
-<label for="service">Услуга</label><select id="service" aria-describedby="serviceErr" required><option value="">Выберите услугу</option></select><p class="err" role="alert" id="serviceErr"></p><p id="desc"></p>
+<label id="serviceLabel" for="service">Услуга</label><button type="button" id="service" aria-labelledby="serviceLabel chosen" aria-expanded="false" aria-controls="choices" aria-describedby="serviceErr"><span id="chosen">Выберите услугу</span></button>
+<div id="choices" role="group" aria-label="Услуги и цены" hidden></div><p class="err" role="alert" id="serviceErr"></p><p id="desc"></p>
 <label for="date">Дата визита</label><input id="date" type="date" required aria-describedby="dateErr"><p class="err" id="dateErr" role="alert"></p>
 <fieldset><legend>Время в Сочи</legend><div id="times"></div><p class="err" role="alert" id="timeErr"></p></fieldset>
 <button class="cta">Проверить детали <span data-icon="arrow"></span></button></form>

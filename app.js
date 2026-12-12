@@ -50,10 +50,43 @@ photos.ontouchend=e=>{
 }
 
 const modal=$('dialog'),form=$('form'),service=$('#service'),date=$('#date'),summary=$('#summary')
-services.forEach(([name],i)=>service.add(new Option(name+' · '+price(i),i)))
+const choices=$('#choices')
+function expandServices(open){
+ choices.hidden=!open
+ service.setAttribute('aria-expanded',String(open))
+}
+service.onclick=()=>expandServices(choices.hidden)
+services.forEach(([name],i)=>{
+ const option=document.createElement('button')
+ option.type='button'
+ option.innerHTML=`<span>${name}</span><b>${price(i)}</b>`
+ option.onclick=()=>{
+  service.value=String(i)
+  describe()
+  expandServices(false)
+  service.focus({preventScroll:true})
+  modal.scrollTop=0
+ }
+ choices.append(option)
+})
+choices.onkeydown=e=>{
+ const buttons=Array.from(choices.children)
+ const index=buttons.indexOf(e.target)
+ const move={ArrowDown:(index+1)%buttons.length,ArrowUp:(index+buttons.length-1)%buttons.length,Home:0,End:buttons.length-1}
+ if(Object.hasOwn(move,e.key)){e.preventDefault();buttons[move[e.key]].focus()}
+}
+service.onkeydown=e=>{
+ if(e.key==='ArrowDown'){
+  e.preventDefault()
+  expandServices(true)
+  choices.children[service.value||0].focus()
+ }
+}
 const today=()=>new Date(Date.now()+10800000).toISOString().slice(0,10)
 const slots=['10:00','12:30','15:00','17:30','19:00']
 function describe(){
+ $('#chosen').textContent=service.value===''?'Выберите услугу':services[service.value][0]
+ Array.from(choices.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(service.value===String(i))))
  $('#desc').textContent=service.value===''?'':services[service.value][1]+' · '+price(service.value)
  $('#serviceErr').textContent=''
 }
@@ -69,14 +102,16 @@ function renderTimes(){
  else if(date.value&&!slots.some(available))$('#timeErr').textContent='На этот день время закончилось. Выберите другую дату.'
 }
 date.oninput=renderTimes
-service.onchange=describe
+
 $('#times').onchange=()=>$('#timeErr').textContent=''
 let opener
 function edit(){
  form.hidden=false
  summary.hidden=true
  $('#heading').textContent='Запись в салон'
- service.focus()
+ expandServices(service.value==='')
+ service.focus({preventScroll:true})
+ modal.scrollTop=0
 }
 function openBooking(button){
  opener=button
@@ -87,13 +122,19 @@ function openBooking(button){
  renderTimes()
  modal.showModal()
  edit()
- if(service.value!=='')date.focus()
+
 }
 document.querySelectorAll('[data-book]').forEach(button=>button.onclick=()=>openBooking(button))
 $('#edit').onclick=edit
 $('#close').onclick=()=>modal.close()
 modal.onclose=()=>opener.focus({preventScroll:true})
 modal.onkeydown=e=>{
+ if(e.key==='Escape'&&!form.hidden&&!choices.hidden){
+  e.preventDefault()
+  expandServices(false)
+  service.focus()
+  return
+ }
  if(e.key!=='Tab')return
  const items=[...modal.querySelectorAll('button,select,input:enabled')].filter(el=>el.getClientRects().length)
  if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus()}
@@ -102,7 +143,7 @@ modal.onkeydown=e=>{
 form.onsubmit=e=>{
  e.preventDefault()
  const i=service.value,time=form.elements.time.value
- if(i===''){$('#serviceErr').textContent='Выберите услугу из списка.';service.focus();return}
+ if(i===''){$('#serviceErr').textContent='Выберите услугу из списка.';expandServices(true);service.focus();return}
  if(!date.value||date.value<today()){$('#dateErr').textContent='Укажите сегодняшнюю или будущую дату.';date.focus();return}
  if(!available(time)){
   renderTimes()

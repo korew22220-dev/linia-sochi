@@ -99,8 +99,8 @@ dialog::backdrop{background:#28221e75}
 dialog h2{font-size:36px;margin-right:32px}
 .notice{color:var(--accent);font-size:14px;margin:12px 0 24px}
 form>label,legend{font-size:15px;font-weight:600;display:block;margin-bottom:8px;padding:0}
-select,input[type=date]{appearance:none;display:block;color:var(--ink);background:var(--soft);border:1px solid #968470;border-radius:10px;height:48px;padding:0 12px;width:100%;font:16px Manrope}
-select{appearance:auto}
+input[type=date]{appearance:none;display:block;color:var(--ink);background:var(--soft);border:1px solid #968470;border-radius:10px;height:48px;padding:0 12px;width:100%;font:16px Manrope}
+
 form>label:not(:first-child),fieldset{margin-top:20px}
 .err:not(:empty),#desc:not(:empty){margin-top:6px}
 .err{color:#912f17}
@@ -133,7 +133,7 @@ ol{padding:26px 0;margin-top:24px}li{padding-left:50px;position:relative}li svg{
 li+li{margin-top:28px}h3{margin:0 0 8px;font-size:26px}
 footer .bar nav{gap:16px;font-size:14px}
 dialog{padding:26px 18px}dialog h2{font-size:29px}#close{right:12px;top:14px;width:40px;height:40px}
-#times span{padding:9px 12px}select{padding:0 5px}
+#times span{padding:9px 12px}
 dl{font-size:14px}
 }
 @media(max-width:380px){.actions{gap:12px}.actions .cta{padding:0 17px}.more{gap:3px}.title{gap:5px}#services h2{font-size:28px}}
@@ -159,3 +159,15 @@ figure:first-child img{object-position:center 25%}
 }
 @media(min-width:1101px) and (max-width:1220px){.details{padding:14px}.reserve{padding:0 13px}}
 @media(max-width:350px){.actions{flex-wrap:wrap}.price{flex-wrap:wrap;gap:8px}}
+#service,#choices button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;text-align:left;padding:10px 12px}
+#service{border:1px solid #968470;border-radius:10px;background:var(--soft)}
+#service::after{content:'';width:8px;height:8px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 4px;flex-shrink:0}
+#service[aria-expanded=true]::after{transform:rotate(225deg);margin-top:7px}
+#choices{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden}
+#choices button{font-size:15px;line-height:1.35}
+#choices button+button{border-top:1px solid var(--line)}
+#choices b{font-size:14px;white-space:nowrap;font-weight:600;color:var(--accent)}
+#choices button[aria-pressed=true]{background:var(--sand);font-weight:600}
+#choices button:focus-visible{outline-offset:-3px}
+@media(hover:hover){#choices button:hover{background:var(--soft)}}
+@media(max-width:390px){#choices button{font-size:14px;padding:10px 8px}#choices b{font-size:13px}}
